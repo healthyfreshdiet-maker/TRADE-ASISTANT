@@ -4,7 +4,7 @@
 //| File     : CShutdownManager.mqh                                         |
 //| Purpose  : Shutdown Manager terpusat untuk mengorkestrasikan proses     |
 //|            deinisialisasi (OnDeinit) secara ketat dalam urutan terbalik.|
-//| Version  : 1.5                                                          |
+//| Version  : 1.6                                                          |
 //| Status   : IMPLEMENTATION                                               |
 //+------------------------------------------------------------------------+
 #property strict
@@ -47,10 +47,36 @@ public:
       IStateMachine       *state_machine = CBootLoader::GetStateMachine();
       IPerformanceMonitor *performance   = CBootLoader::GetPerformance();
 
+      // Phase 3 GUI Managers (Point 5)
+      IGUIManager         *gui           = CBootLoader::GetGUI();
+      IPanelManager       *panel         = CBootLoader::GetPanel();
+      IWindowManager      *window        = CBootLoader::GetWindow();
+
       // Langkah 1: Transisi State ke SHUTDOWN dan TERMINATED
       if(state_machine != NULL && state_machine.IsReady())
       {
          state_machine.TransitionTo(TA_STATE_SHUTDOWN);
+      }
+
+      // Langkah 1.1: Matikan GUI Manager (Point 5)
+      if(gui != NULL && gui.IsReady())
+      {
+         gui.Shutdown();
+         Print(TA_FRAMEWORK_PREFIX, "ShutdownManager: GUI Manager Stopped.");
+      }
+
+      // Langkah 1.2: Matikan Panel Manager (Point 5)
+      if(panel != NULL && panel.IsReady())
+      {
+         panel.Shutdown();
+         Print(TA_FRAMEWORK_PREFIX, "ShutdownManager: Panel Manager Stopped.");
+      }
+
+      // Langkah 1.3: Matikan Window Manager (Point 5)
+      if(window != NULL && window.IsReady())
+      {
+         window.Shutdown();
+         Print(TA_FRAMEWORK_PREFIX, "ShutdownManager: Window Manager Stopped.");
       }
 
       // Langkah 2: Matikan Performance Monitor

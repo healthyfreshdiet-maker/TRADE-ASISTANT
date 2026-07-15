@@ -5,8 +5,7 @@
 # Document : PROGRESS_LEDGER.md
 # Project  : TradeAssistant Framework
 # Type     : LIVE TRACKING DOCUMENT (bukan Architecture Lock)
-# Last Updated : Sesi 37 (Task 301-315 dieksekusi dan CLOSED.
-#                Fase Implementasi Phase 03 - GUI Framework selesai penuh.)
+# Last Updated : Sesi 38 (Fase Implementasi Phase 03 - GUI Framework selesai penuh.)
 #
 # Depends On :
 #     MASTER_DEVELOPMENT_BLUEPRINT.md
@@ -31,10 +30,10 @@ Aturan wajib:
 
 
 ==============================================================================
-1. STATUS SNAPSHOT (per akhir Sesi 37)
+1. STATUS SNAPSHOT (per akhir Sesi 38)
 ==============================================================================
 
-Fase implementasi: SELESAI PENUH (Phase 01 - Foundation, Phase 03 - GUI Framework).
+Fase implementasi: SELESAI PENUH (Phase 01 - Foundation, Phase 02 - Infrastructure, Phase 03 - GUI Framework).
 Task 101 (Project Structure)  : CLOSED.
 Task 102 (Namespace)          : CLOSED.
 Task 103 (Core Types)         : CLOSED.
@@ -51,6 +50,20 @@ Task 113 (Shutdown Manager)   : CLOSED.
 Task 114 (Startup Validation) : CLOSED.
 Task 115 (Framework Entry Pt) : CLOSED.
 Task 201 (Event Bus)          : CLOSED.
+Task 202 (Service Container)  : CLOSED.
+Task 203 (State Machine)      : CLOSED.
+Task 204 (Scheduler Core)     : CLOSED.
+Task 205 (Memory Manager)     : CLOSED.
+Task 206 (Cache Manager)      : CLOSED.
+Task 207 (Object Registry)    : CLOSED.
+Task 208 (Workspace Manager)  : CLOSED.
+Task 209 (Theme Manager)      : CLOSED.
+Task 210 (Resource Manager)   : CLOSED.
+Task 211 (Plugin Manager)      : CLOSED.
+Task 212 (Config Service)     : CLOSED.
+Task 213 (Time & Timer Engine): CLOSED.
+Task 214 (Perf Monitor)       : CLOSED.
+Task 215 (Metrics Collector)  : CLOSED.
 Task 301 (GUI Core)           : CLOSED.
 Task 302 (Widget Base)        : CLOSED.
 Task 303 (Window Manager)     : CLOSED.
@@ -80,7 +93,7 @@ Status 31 Dokumen Spesifikasi:
 ... [Rincian Riwayat Sesi Sebelumnya Sesuai Baseline] ...
 
 --------------------------------------------------
-SESI 37 — Eksekusi Fase 3 (GUI Framework, Task 301-315)
+SESI 37 s.d. 38 — Eksekusi Fase 3 (GUI Framework, Task 301-315)
 --------------------------------------------------
 Seluruh tugas implementasi GUI Framework Phase 03 (Task 301 sampai 315) berhasil diselesaikan sesuai spesifikasi teknis (GUI_FRAMEWORK_SPEC.md dan GUI_LAYOUT_BLUEPRINT.md) dengan sempurna:
 1. Core (301-302): Implementasi `IGUIManager`, `CGUIManager`, `UIControl`, dan model data `SWidgetInfo` yang terhubung secara asinkron dengan `IObjectRegistry`. CGUIManager mewarisi `CBaseObject` untuk kompatibilitas casting compiler MQL5 terstruktur (D24).

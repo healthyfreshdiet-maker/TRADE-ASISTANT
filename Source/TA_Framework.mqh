@@ -6,7 +6,7 @@
 //| Purpose  : Central Include resmi TradeAssistant Framework -- menyatukan |
 //|            seluruh berkas header, types, services, bootstrap, dan       |
 //|            shutdown agar dapat diimpor sekali jalan oleh Expert Advisor.|
-//| Version  : 1.6                                                          |
+//| Version  : 1.7                                                          |
 //| Status   : IMPLEMENTATION                                               |
 //+------------------------------------------------------------------------+
 #property strict
@@ -84,6 +84,29 @@
 #include "04_GUI/Widget/Icon/CIcon.mqh"
 #include "04_GUI/Widget/ProgressBar/CProgressBar.mqh"
 
+// Missing Standard Controls (Point 2)
+#include "04_GUI/Widget/NumberBox/CNumberBox.mqh"
+#include "04_GUI/Widget/PasswordBox/CPasswordBox.mqh"
+#include "04_GUI/Widget/ComboBox/CComboBox.mqh"
+#include "04_GUI/Widget/Tab/CTabControl.mqh"
+#include "04_GUI/Widget/Table/CTable.mqh"
+#include "04_GUI/Widget/ContextMenu/CContextMenu.mqh"
+#include "04_GUI/Widget/Toolbar/CToolbar.mqh"
+#include "04_GUI/Widget/StatusBar/CStatusBar.mqh"
+#include "04_GUI/Widget/ScrollBar/CScrollBar.mqh"
+#include "04_GUI/Widget/Slider/CSlider.mqh"
+#include "04_GUI/Widget/Gauge/CGauge.mqh"
+#include "04_GUI/Widget/ColorPicker/CColorPicker.mqh"
+#include "04_GUI/Widget/DatePicker/CDatePicker.mqh"
+#include "04_GUI/Widget/TimePicker/CTimePicker.mqh"
+#include "04_GUI/Canvas/CCanvasWidget.mqh"
+#include "04_GUI/Widget/Chart/CChartWidget.mqh"
+#include "04_GUI/Widget/Separator/CSeparator.mqh"
+#include "04_GUI/Widget/GroupBox/CGroupBox.mqh"
+#include "04_GUI/Widget/ToggleButton/CToggleButton.mqh"
+#include "04_GUI/Widget/RadioButton/CRadioButton.mqh"
+#include "04_GUI/Widget/ListBox/CListBox.mqh"
+
 // Dashboard Business Panels
 #include "10_Dashboard/Core/CDashboardCore.mqh"
 #include "10_Dashboard/Monitor/CMonitorPanel.mqh"
@@ -118,6 +141,19 @@
 #define TA_GetPlugin()         CBootLoader::GetPlugin()
 #define TA_GetStateMachine()  CBootLoader::GetStateMachine()
 #define TA_GetPerformance()   CBootLoader::GetPerformance()
+
+// GUI Macros (Point 3)
 #define TA_GetGUI()           CBootLoader::GetGUI()
+#define TA_GetWindow()        CBootLoader::GetWindow()
+#define TA_GetPanel()         CBootLoader::GetPanel()
+#define TA_GetDock()          CBootLoader::GetDock()
+#define TA_GetTooltip()       CBootLoader::GetTooltip()
+#define TA_GetPopup()         CBootLoader::GetPopup()
+#define TA_GetNotification()  CBootLoader::GetNotification()
+#define TA_GetShortcut()      CBootLoader::GetShortcut()
+#define TA_GetInput()         CBootLoader::GetInput()
+#define TA_GetFocus()         CBootLoader::GetFocus()
+#define TA_GetAnimation()     CBootLoader::GetAnimation()
+#define TA_GetInspector()     CBootLoader::GetInspector()
 
 #endif // TA_FRAMEWORK_ENTRY_POINT_MQH

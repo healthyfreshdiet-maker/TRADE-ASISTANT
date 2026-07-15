@@ -5,7 +5,7 @@
 //| Module   : 04_GUI/Panel                                                 |
 //| Task     : 304 - Panel Manager                                          |
 //| Purpose  : Implementasi resmi Panel Manager (CPanelManager)             |
-//| Version  : 1.1                                                          |
+//| Version  : 1.2                                                          |
 //| Status   : LOCKED                                                       |
 //+------------------------------------------------------------------------+
 #property strict
@@ -25,7 +25,8 @@ struct SPanelEntry
    bool       collapsed;
 };
 
-class CPanelManager : public IPanelManager
+// Inherit from CBaseObject to fix CServiceContainer registration type matching
+class CPanelManager : public CBaseObject, public IPanelManager
 {
 private:
    bool              m_is_ready;
@@ -68,7 +69,7 @@ public:
       m_panels[m_panel_count].collapsed = false;
       m_panel_count++;
 
-      // Fix T5: Automatically integrate registration into CGUIManager central loop
+      // Automatically integrate registration into CGUIManager central loop (T5)
       IGUIManager *gui = CServiceContainer::Resolve<IGUIManager>();
       if(gui != NULL)
       {

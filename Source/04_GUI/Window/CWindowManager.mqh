@@ -5,7 +5,7 @@
 //| Module   : 04_GUI/Window                                                |
 //| Task     : 303 - Window Manager                                         |
 //| Purpose  : Implementasi resmi Window Manager (CWindowManager)           |
-//| Version  : 1.1                                                          |
+//| Version  : 1.2                                                          |
 //| Status   : LOCKED                                                       |
 //+------------------------------------------------------------------------+
 #property strict
@@ -18,7 +18,8 @@
 #include "../../02_Services/ServiceContainer/CServiceContainer.mqh"
 #include "../Core/IGUIManager.mqh"
 
-class CWindowManager : public IWindowManager
+// Inherit from CBaseObject to fix CServiceContainer registration type matching
+class CWindowManager : public CBaseObject, public IWindowManager
 {
 private:
    bool              m_is_ready;
@@ -55,7 +56,7 @@ public:
       m_windows[m_window_count] = window;
       m_window_count++;
 
-      // Fix T5: Automatically integrate registration into CGUIManager central loop
+      // Automatically integrate registration into CGUIManager central loop (T5)
       IGUIManager *gui = CServiceContainer::Resolve<IGUIManager>();
       if(gui != NULL)
       {
