@@ -5,8 +5,13 @@
 //| Module   : 04_GUI/Widget/DropDown                                       |
 //| Task     : 315 - Widget Library                                         |
 //| Purpose  : Kelas CDropDown mewakili Dropdown selection standard         |
-//| Version  : 1.0                                                          |
+//| Version  : 1.1                                                          |
 //| Status   : LOCKED                                                       |
+//|                                                                         |
+//| Decision D23:                                                           |
+//|     Visual rendering (pembentukan objek grafis MT5) didelegasikan       |
+//|     sepenuhnya kepada Phase 04 - Drawing Engine (Renderer / SmartObject).|
+//|     OnRender() murni sebagai kait pembaruan status logis koordinat.     |
 //+------------------------------------------------------------------------+
 #property strict
 
@@ -47,6 +52,7 @@ public:
    int GetSelectedIndex() const { return m_selected_index; }
    string GetSelectedText() const { return (m_selected_index >= 0 && m_selected_index < m_option_count) ? m_options[m_selected_index] : ""; }
 
+   // Kait Pembaruan State Logis (Decision D23)
    virtual void OnRender() override {}
 };
 

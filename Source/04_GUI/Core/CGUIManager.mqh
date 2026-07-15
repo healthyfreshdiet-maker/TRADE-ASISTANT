@@ -5,7 +5,7 @@
 //| Module   : 04_GUI/Core                                                  |
 //| Task     : 301 - GUI Core                                               |
 //| Purpose  : Implementasi resmi GUI Manager (CGUIManager)                 |
-//| Version  : 1.2                                                          |
+//| Version  : 1.3                                                          |
 //| Status   : LOCKED                                                       |
 //+------------------------------------------------------------------------+
 #property strict
@@ -15,12 +15,13 @@
 
 #include "IGUIManager.mqh"
 #include "../../00_Foundation/Common/TA_Namespace.mqh"
+// Explicit inheritance from CBaseObject (Fix T1 Type mismatch Blocker)
 #include "../../00_Foundation/Constants/TA_GlobalConstant.mqh"
 #include "../../02_Services/EventBus/IEventSubscriber.mqh"
 #include "../../02_Services/EventBus/IEventBus.mqh"
 #include "../../02_Services/Registry/IObjectRegistry.mqh"
 
-class CGUIManager : public IGUIManager, public IEventSubscriber
+class CGUIManager : public CBaseObject, public IGUIManager, public IEventSubscriber
 {
 private:
    bool              m_is_ready;
@@ -30,7 +31,7 @@ private:
    IEventBus        *m_event_bus;
    IObjectRegistry  *m_registry;
 
-   UIControl        *m_widgets[TA_LIMIT_GUI_WIDGET]; // Active tracked widgets (D21 / Nitpick fix)
+   UIControl        *m_widgets[TA_LIMIT_GUI_WIDGET]; // Active tracked widgets (Decision D25 / Boundary cap)
    int               m_widget_count;
 
 public:

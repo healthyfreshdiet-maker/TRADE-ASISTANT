@@ -5,7 +5,7 @@
 //| Module   : 04_GUI/Panel                                                 |
 //| Task     : 304 - Panel Manager                                          |
 //| Purpose  : Implementasi resmi Panel Manager (CPanelManager)             |
-//| Version  : 1.0                                                          |
+//| Version  : 1.1                                                          |
 //| Status   : LOCKED                                                       |
 //+------------------------------------------------------------------------+
 #property strict
@@ -15,6 +15,8 @@
 
 #include "IPanelManager.mqh"
 #include "../../02_Services/EventBus/IEventBus.mqh"
+#include "../../02_Services/ServiceContainer/CServiceContainer.mqh"
+#include "../Core/IGUIManager.mqh"
 
 struct SPanelEntry
 {
@@ -65,6 +67,13 @@ public:
       m_panels[m_panel_count].dock_pos = position_dock;
       m_panels[m_panel_count].collapsed = false;
       m_panel_count++;
+
+      // Fix T5: Automatically integrate registration into CGUIManager central loop
+      IGUIManager *gui = CServiceContainer::Resolve<IGUIManager>();
+      if(gui != NULL)
+      {
+         gui.RegisterWidget(panel);
+      }
       return true;
    }
 
@@ -80,6 +89,13 @@ public:
          }
       }
       if(found_idx == -1) return false;
+
+      // Unregister from CGUIManager first
+      IGUIManager *gui = CServiceContainer::Resolve<IGUIManager>();
+      if(gui != NULL)
+      {
+         gui.UnregisterWidget(panel_id);
+      }
 
       m_panels[found_idx].panel = NULL;
       for(int i = found_idx; i < m_panel_count - 1; i++)

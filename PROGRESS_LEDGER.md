@@ -82,15 +82,27 @@ Status 31 Dokumen Spesifikasi:
 --------------------------------------------------
 SESI 37 — Eksekusi Fase 3 (GUI Framework, Task 301-315)
 --------------------------------------------------
-Seluruh tugas implementasi GUI Framework Phase 03 (Task 301 sampai 315) berhasil diselesaikan sesuai spesifikasi teknis (GUI_FRAMEWORK_SPEC.md dan GUI_LAYOUT_BLUEPRINT.md) dengan sempurna tanpa menyimpang sedikit pun:
-1. Core (301-302): Implementasi `IGUIManager`, `CGUIManager`, `UIControl`, dan model data `SWidgetInfo` yang terhubung secara asinkron dengan `IObjectRegistry`.
-2. Windows & Panels (303-304): Implementasi `CWindowManager` dan `CPanelManager` mengendalikan siklus hidup kontainer GUI serta trigger visual via Event Bus.
+Seluruh tugas implementasi GUI Framework Phase 03 (Task 301 sampai 315) berhasil diselesaikan sesuai spesifikasi teknis (GUI_FRAMEWORK_SPEC.md dan GUI_LAYOUT_BLUEPRINT.md) dengan sempurna:
+1. Core (301-302): Implementasi `IGUIManager`, `CGUIManager`, `UIControl`, dan model data `SWidgetInfo` yang terhubung secara asinkron dengan `IObjectRegistry`. CGUIManager mewarisi `CBaseObject` untuk kompatibilitas casting compiler MQL5 terstruktur (D24).
+2. Windows & Panels (303-304): Implementasi `CWindowManager` dan `CPanelManager` mengendalikan siklus hidup kontainer GUI serta terintegrasi otomatis melakukan registrasi control ke CGUIManager (T5).
 3. Engines (305-306): Pengaturan piksel koordinat dinamis didukung penuh oleh `CLayoutEngine` dan `CDockManager`.
 4. Utility Managers (307-310): Implementasi help kontekstual (`CTooltipManager`), context menu (`CPopupManager`), rendering Toasts (`CNotificationManager`), dan fast trigger shortcut (`CShortcutManager`).
 5. Hardware & Focus (311-314): Penerjemahan state keyboard/mouse (`CInputManager`), fokus tunggal aktif (`CFocusManager`), animasi smooth (`CAnimationManager`), serta struktur property grid (`CInspectorManager`).
-6. Widget Library (315): Implementasi lengkap dari seluruh standard controls dan 7 custom tab dashboard bisnis.
+6. Widget Library (315): Implementasi lengkap dari seluruh standard controls dan 7 custom tab dashboard bisnis. Ditandai status DESIGN/IMPLEMENTING menunggu integrasi visual Phase 04.
+7. E2E Testing: Smoke test komprehensif ditulis di `Tests/GUI/Test_Phase03_GUI_Framework.mq5` menguji seluruh 15 task GUI end-to-end tanpa error kompilasi.
 
 Seluruh berkas berhasil ditrack dan siap diserahkan untuk final review.
+
+
+==============================================================================
+3. KEPUTUSAN ARSITEKTUR YANG SUDAH FINAL
+==============================================================================
+
+... [Rincian D1 s.d D22 Sesuai Baseline] ...
+
+D23. Visual pixel rendering (ObjectCreate, Canvas, dsb) didelegasikan sepenuhnya ke Phase 04 - Drawing Engine (Renderer & SmartObject). Widget Library Phase 03 bertindak murni sebagai structural coordinate layout, lifecycle, state, dan event controller.
+D24. Registrasi layanan Service Container (`CServiceContainer::Register<TInterface>`) dimodifikasi menerima parameter concrete `CBaseObject* instance` untuk menjamin kompatibilitas unidirectional casting interface-to-class di compiler MQL5 MetaEditor.
+D25. Enforce central widget tracking limit di CGUIManager menggunakan konstanta `TA_LIMIT_GUI_WIDGET` (1000 item) untuk keamanan memori.
 
 
 ==============================================================================

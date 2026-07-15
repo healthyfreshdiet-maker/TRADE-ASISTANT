@@ -5,7 +5,7 @@
 //| Module   : 04_GUI/Window                                                |
 //| Task     : 303 - Window Manager                                         |
 //| Purpose  : Implementasi resmi Window Manager (CWindowManager)           |
-//| Version  : 1.0                                                          |
+//| Version  : 1.1                                                          |
 //| Status   : LOCKED                                                       |
 //+------------------------------------------------------------------------+
 #property strict
@@ -15,6 +15,8 @@
 
 #include "IWindowManager.mqh"
 #include "../../02_Services/EventBus/IEventBus.mqh"
+#include "../../02_Services/ServiceContainer/CServiceContainer.mqh"
+#include "../Core/IGUIManager.mqh"
 
 class CWindowManager : public IWindowManager
 {
@@ -52,6 +54,13 @@ public:
       if(window == NULL || m_window_count >= 20) return false;
       m_windows[m_window_count] = window;
       m_window_count++;
+
+      // Fix T5: Automatically integrate registration into CGUIManager central loop
+      IGUIManager *gui = CServiceContainer::Resolve<IGUIManager>();
+      if(gui != NULL)
+      {
+         gui.RegisterWidget(window);
+      }
       return true;
    }
 
@@ -67,6 +76,13 @@ public:
          }
       }
       if(found_idx == -1) return false;
+
+      // Unregister from CGUIManager first
+      IGUIManager *gui = CServiceContainer::Resolve<IGUIManager>();
+      if(gui != NULL)
+      {
+         gui.UnregisterWidget(window_id);
+      }
 
       m_windows[found_idx] = NULL;
       for(int i = found_idx; i < m_window_count - 1; i++)

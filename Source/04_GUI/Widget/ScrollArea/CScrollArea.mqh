@@ -5,8 +5,13 @@
 //| Module   : 04_GUI/Widget/ScrollArea                                      |
 //| Task     : 315 - Widget Library                                         |
 //| Purpose  : Kelas CScrollArea mewakili scroll area container standard    |
-//| Version  : 1.0                                                          |
+//| Version  : 1.1                                                          |
 //| Status   : LOCKED                                                       |
+//|                                                                         |
+//| Decision D23:                                                           |
+//|     Visual rendering (pembentukan objek grafis MT5) didelegasikan       |
+//|     sepenuhnya kepada Phase 04 - Drawing Engine (Renderer / SmartObject).|
+//|     OnRender() murni sebagai kait pembaruan status logis koordinat.     |
 //+------------------------------------------------------------------------+
 #property strict
 
@@ -35,6 +40,7 @@ public:
    int GetScrollX() const { return m_scroll_x; }
    int GetScrollY() const { return m_scroll_y; }
 
+   // Kait Pembaruan State Logis (Decision D23)
    virtual void OnRender() override {}
 };
 
