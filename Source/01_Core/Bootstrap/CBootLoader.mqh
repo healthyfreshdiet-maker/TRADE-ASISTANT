@@ -5,8 +5,8 @@
 //| Module   : 01_Core/Bootstrap                                            |
 //| Purpose  : Boot Loader terpusat untuk mengorkestrasikan urutan          |
 //|            inisialisasi (OnInit) Framework secara ketat dan aman,       |
-//|            mendukung seluruh layanan Phase 02.                          |
-//| Version  : 1.5                                                          |
+//|            mendukung seluruh layanan Phase 02 & 03.                     |
+//| Version  : 1.6                                                          |
 //| Status   : IMPLEMENTATION                                               |
 //+------------------------------------------------------------------------+
 #property strict
@@ -32,6 +32,8 @@
 #include "../../02_Services/Plugin/CPluginManager.mqh"
 #include "../../02_Services/StateMachine/CStateMachine.mqh"
 #include "../../02_Services/Performance/CPerformanceMonitor.mqh"
+#include "../../04_GUI/Core/IGUIManager.mqh"
+#include "../../04_GUI/Core/CGUIManager.mqh"
 #include "../Startup/TA_StartupValidation.mqh"
 
 class CBootLoader
@@ -52,6 +54,7 @@ private:
    static CPluginManager    *m_plugin_service;
    static CStateMachine     *m_state_machine_service;
    static CPerformanceMonitor *m_performance_service;
+   static CGUIManager       *m_gui_service;
 
 public:
    // Static Resolvers Fallback
@@ -69,6 +72,7 @@ public:
    static IPluginManager*    GetPlugin()         { return m_plugin_service; }
    static IStateMachine*     GetStateMachine()   { return m_state_machine_service; }
    static IPerformanceMonitor* GetPerformance()  { return m_performance_service; }
+   static IGUIManager*       GetGUI()            { return m_gui_service; }
 
    static bool IsBooted() { return m_is_booted; }
 
@@ -95,7 +99,7 @@ public:
 
       SBuildInfo build = TA_GetBuildInfo();
 
-      // Alokasi instans baru untuk seluruh layanan Phase 02
+      // Alokasi instans baru untuk seluruh layanan Phase 02 & 03
       m_config_service        = new CConfiguration();
       m_logger_service        = new CLogger();
       m_diagnostics_service   = new CDiagnostics();
@@ -110,6 +114,7 @@ public:
       m_plugin_service        = new CPluginManager();
       m_state_machine_service = new CStateMachine();
       m_performance_service   = new CPerformanceMonitor();
+      m_gui_service           = new CGUIManager();
 
       // Registrasi ke Service Container terpusat (Task 202)
       CServiceContainer::Register<IConfiguration>(m_config_service);
@@ -126,6 +131,7 @@ public:
       CServiceContainer::Register<IPluginManager>(m_plugin_service);
       CServiceContainer::Register<IStateMachine>(m_state_machine_service);
       CServiceContainer::Register<IPerformanceMonitor>(m_performance_service);
+      CServiceContainer::Register<IGUIManager>(m_gui_service);
 
       // Inisialisasi sekuensial berdasarkan dependensi
       if(!m_config_service.Init())         return false;
@@ -150,6 +156,7 @@ public:
       if(!m_plugin_service.Init())        return false;
       if(!m_state_machine_service.Init()) return false;
       if(!m_performance_service.Init())   return false;
+      if(!m_gui_service.Init())           return false;
 
       // Jalankan transisi state machine terstruktur (Task 203)
       m_state_machine_service.TransitionTo(TA_STATE_INITIALIZING);
@@ -168,7 +175,7 @@ public:
 
       // Berhasil
       m_logger_service.Info(TA_LOG_CATEGORY_SYSTEM, "BOOT", __FUNCTION__,
-                            "Bootstrap seluruh layanan Phase 02 berhasil dirampungkan.");
+                            "Bootstrap seluruh layanan Phase 02 & 03 berhasil dirampungkan.");
 
       m_is_booted = true;
       return true;
@@ -178,6 +185,7 @@ public:
    {
       CServiceContainer::ClearRegistry();
 
+      if(m_gui_service != NULL)           { delete m_gui_service;           m_gui_service = NULL; }
       if(m_performance_service != NULL)   { delete m_performance_service;   m_performance_service = NULL; }
       if(m_state_machine_service != NULL) { delete m_state_machine_service; m_state_machine_service = NULL; }
       if(m_plugin_service != NULL)        { delete m_plugin_service;        m_plugin_service = NULL; }
@@ -213,5 +221,6 @@ CResourceManager  *CBootLoader::m_resource_service = NULL;
 CPluginManager    *CBootLoader::m_plugin_service = NULL;
 CStateMachine     *CBootLoader::m_state_machine_service = NULL;
 CPerformanceMonitor *CBootLoader::m_performance_service = NULL;
+CGUIManager       *CBootLoader::m_gui_service = NULL;
 
 #endif // TA_BOOT_LOADER_MQH

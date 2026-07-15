@@ -5,8 +5,16 @@
 //| Module   : 04_GUI/Widget                                                |
 //| Task     : 302 - Widget Base                                            |
 //| Purpose  : Kelas UIControl sebagai Base Class seluruh komponen GUI       |
-//| Version  : 1.1                                                          |
+//| Version  : 1.2                                                          |
 //| Status   : LOCKED                                                       |
+//|                                                                         |
+//| Decision D23:                                                           |
+//|     Sesuai dengan keputusan arsitektur D23 (PROGRESS_LEDGER.md),        |
+//|     murninya visual rendering (pembentukan objek grafis MT5 seperti      |
+//|     ObjectCreate, OBJ_RECTANGLE_LABEL, Canvas, dsb) didelegasikan       |
+//|     sepenuhnya kepada Phase 04 - Drawing Engine (Renderer & Smart       |
+//|     Object). UIControl dan turunannya bertindak murni sebagai state     |
+//|     controller dan model data logis koordinat widget (SWidgetInfo).      |
 //+------------------------------------------------------------------------+
 #property strict
 
@@ -110,6 +118,8 @@ public:
       UpdateRegistryState();
    }
 
+   // OnRender() didelegasikan penuh ke Phase 04 Drawing Engine Renderer (D23).
+   // Subclass di Widget Library menggunakannya untuk sinkronisasi state logis.
    virtual void OnRender() {}
    virtual void OnMouseEvent(const int id, const int x, const int y, const string &state) {}
    virtual void OnKeyEvent(const int key, const string &state) {}

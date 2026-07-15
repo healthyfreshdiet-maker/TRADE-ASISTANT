@@ -5,7 +5,7 @@
 //| Module   : 04_GUI/Core                                                  |
 //| Task     : 301 - GUI Core                                               |
 //| Purpose  : Interface resmi GUI Manager (IGUIManager)                    |
-//| Version  : 1.0                                                          |
+//| Version  : 1.1                                                          |
 //| Status   : LOCKED                                                       |
 //+------------------------------------------------------------------------+
 #property strict
@@ -16,6 +16,7 @@
 #include "../../00_Foundation/Common/TA_Namespace.mqh"
 #include "../../00_Foundation/Types/TA_BaseTypes.mqh"
 #include "../../00_Foundation/Types/TA_GlobalEnum.mqh"
+#include "../Widget/UIControl.mqh"
 
 interface IGUIManager
 {
@@ -27,6 +28,10 @@ interface IGUIManager
    void OnTick();
    void OnTimer();
    void OnChartEvent(const int id, const long &lparam, const double &dparam, const string &sparam);
+
+   // Widget Registration & Tracking
+   bool RegisterWidget(UIControl *widget);
+   bool UnregisterWidget(const TAObjectId id);
 
    // Global metrics
    int  GetWidgetCount() const;

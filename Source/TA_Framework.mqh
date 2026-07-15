@@ -6,7 +6,7 @@
 //| Purpose  : Central Include resmi TradeAssistant Framework -- menyatukan |
 //|            seluruh berkas header, types, services, bootstrap, dan       |
 //|            shutdown agar dapat diimpor sekali jalan oleh Expert Advisor.|
-//| Version  : 1.5                                                          |
+//| Version  : 1.6                                                          |
 //| Status   : IMPLEMENTATION                                               |
 //+------------------------------------------------------------------------+
 #property strict
@@ -21,6 +21,7 @@
 #include "00_Foundation/Types/TA_BaseTypes.mqh"
 #include "00_Foundation/Types/TA_GlobalEnum.mqh"
 #include "00_Foundation/Types/TA_CommonStruct.mqh"
+#include "00_Foundation/Types/SWidgetInfo.mqh"
 #include "00_Foundation/Constants/TA_GlobalConstant.mqh"
 #include "00_Foundation/Utility/TA_StringUtil.mqh"
 #include "00_Foundation/Utility/TA_MathUtil.mqh"
@@ -48,16 +49,60 @@
 #include "02_Services/Resource/IResourceManager.mqh"
 #include "02_Services/Plugin/IPluginManager.mqh"
 #include "02_Services/StateMachine/IStateMachine.mqh"
+#include "02_Services/Performance/IPerformanceMonitor.mqh"
 
 //==========================================================================
-// STEP 3 - BOOTSTRAP & SHUTDOWN KERNEL LAYER (01_Core/)
+// STEP 3 - GUI FRAMEWORK LAYER (04_GUI/)
+//==========================================================================
+#include "04_GUI/Core/IGUIManager.mqh"
+#include "04_GUI/Core/CGUIManager.mqh"
+#include "04_GUI/Widget/UIControl.mqh"
+#include "04_GUI/Window/IWindowManager.mqh"
+#include "04_GUI/Window/CWindowManager.mqh"
+#include "04_GUI/Panel/IPanelManager.mqh"
+#include "04_GUI/Panel/CPanelManager.mqh"
+#include "04_GUI/Layout/CLayoutEngine.mqh"
+#include "04_GUI/Docking/CDockManager.mqh"
+#include "04_GUI/Tooltip/CTooltipManager.mqh"
+#include "04_GUI/Popup/CPopupManager.mqh"
+#include "04_GUI/Notification/CNotificationManager.mqh"
+#include "04_GUI/Shortcut/CShortcutManager.mqh"
+#include "04_GUI/Input/CInputManager.mqh"
+#include "04_GUI/Focus/CFocusManager.mqh"
+#include "04_GUI/Animation/CAnimationManager.mqh"
+#include "04_GUI/Inspector/CInspectorManager.mqh"
+
+// Standard Controls
+#include "04_GUI/Widget/Button/CButton.mqh"
+#include "04_GUI/Widget/Checkbox/CCheckbox.mqh"
+#include "04_GUI/Widget/Label/CLabel.mqh"
+#include "04_GUI/Widget/Textbox/CTextbox.mqh"
+#include "04_GUI/Widget/ScrollArea/CScrollArea.mqh"
+#include "04_GUI/Widget/Menu/CMainMenu.mqh"
+#include "04_GUI/Widget/DropDown/CDropDown.mqh"
+#include "04_GUI/Widget/Image/CImage.mqh"
+#include "04_GUI/Widget/Icon/CIcon.mqh"
+#include "04_GUI/Widget/ProgressBar/CProgressBar.mqh"
+
+// Dashboard Business Panels
+#include "10_Dashboard/Core/CDashboardCore.mqh"
+#include "10_Dashboard/Monitor/CMonitorPanel.mqh"
+#include "10_Dashboard/Trade/CTradePanel.mqh"
+#include "10_Dashboard/Risk/CQuickActionPanel.mqh"
+#include "10_Dashboard/Market/CMarketPanel.mqh"
+#include "10_Dashboard/Signal/CSignalPanel.mqh"
+#include "10_Dashboard/Robot/CRobotPanel.mqh"
+#include "10_Dashboard/Workspace/CWorkspaceExplorer.mqh"
+
+//==========================================================================
+// STEP 4 - BOOTSTRAP & SHUTDOWN KERNEL LAYER (01_Core/)
 //==========================================================================
 #include "01_Core/Startup/TA_StartupValidation.mqh"
 #include "01_Core/Bootstrap/CBootLoader.mqh"
 #include "01_Core/Shutdown/CShutdownManager.mqh"
 
 //==========================================================================
-// STEP 4 - SHORTCUT MAKRO AKSES LAYANAN GLOBAL
+// STEP 5 - SHORTCUT MAKRO AKSES LAYANAN GLOBAL
 //==========================================================================
 #define TA_GetConfig()        CBootLoader::GetConfig()
 #define TA_GetLogger()        CBootLoader::GetLogger()
@@ -70,7 +115,9 @@
 #define TA_GetWorkspace()     CBootLoader::GetWorkspace()
 #define TA_GetTheme()         CBootLoader::GetTheme()
 #define TA_GetResource()      CBootLoader::GetResource()
-#define TA_GetPlugin()        CBootLoader::GetPlugin()
+#define TA_GetPlugin()         CBootLoader::GetPlugin()
 #define TA_GetStateMachine()  CBootLoader::GetStateMachine()
+#define TA_GetPerformance()   CBootLoader::GetPerformance()
+#define TA_GetGUI()           CBootLoader::GetGUI()
 
 #endif // TA_FRAMEWORK_ENTRY_POINT_MQH
